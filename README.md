@@ -1,6 +1,6 @@
 # IKAPI Jawa Barat Offline — Modul 13 Tugas Akhir
 
-Satu repo berisi `backend/` (Laravel 12 + Sanctum) dan `mobile/` (Flutter + Cubit + SQLite). Proyek melanjutkan aplikasi Modul 12 dengan cache lokal untuk katalog, profil penerbit, sesi, dan tema.
+Satu repo berisi `backend/` (Laravel 13 + Sanctum) dan `mobile/` (Flutter + Cubit + SQLite). Proyek melanjutkan aplikasi Modul 12 dengan cache lokal untuk katalog, profil penerbit, sesi, dan tema.
 
 ## Menjalankan backend
 
