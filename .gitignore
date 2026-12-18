@@ -1,0 +1,16 @@
+# Local environment and credentials
+backend/.env
+backend/.env.*.local
+
+# Laravel dependencies, caches, uploads, and logs
+backend/vendor/
+backend/bootstrap/cache/*.php
+backend/storage/app/private/*
+!backend/storage/app/private/.gitignore
+backend/storage/logs/*.log
+
+# Flutter build output
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins-dependencies
+mobile/.packages
