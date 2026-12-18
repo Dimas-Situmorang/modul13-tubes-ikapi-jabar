@@ -10,8 +10,9 @@ import '../services/api_service.dart';
 import 'book_form_page.dart';
 
 class BookDetailPage extends StatelessWidget {
-  const BookDetailPage({super.key, required this.book});
+  const BookDetailPage({super.key, required this.book, required this.api});
   final Book book;
+  final ApiService api;
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthCubit>().state.user;
@@ -79,7 +80,7 @@ class BookDetailPage extends StatelessWidget {
         children: [
           if (book.coverUrl != null)
             Image.network(
-              context.read<ApiService>().coverUri(book.id),
+              api.coverUri(book.id),
               height: 230,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) =>

@@ -51,7 +51,7 @@ class AppRoot extends StatelessWidget {
             brightness: Brightness.dark,
           ),
         ),
-        home: HomePage(db: db),
+        home: HomePage(api: api, db: db),
       ),
     ),
   );

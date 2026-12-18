@@ -10,6 +10,7 @@ import '../cubits/publisher_cubit.dart';
 import '../cubits/theme_cubit.dart';
 import '../data/local_db.dart';
 import '../models/book.dart';
+import '../services/api_service.dart';
 import 'auth_page.dart';
 import 'book_detail_page.dart';
 import 'book_form_page.dart';
@@ -17,7 +18,8 @@ import 'loans_page.dart';
 import 'publishers_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.db});
+  const HomePage({super.key, required this.api, required this.db});
+  final ApiService api;
   final LocalDb? db;
   @override
   State<HomePage> createState() => _HomePageState();
@@ -116,7 +118,7 @@ class _HomePageState extends State<HomePage> {
                   onOpen: (book) => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => BookDetailPage(book: book),
+                      builder: (_) => BookDetailPage(book: book, api: widget.api),
                     ),
                   ),
                 ),
@@ -188,13 +190,15 @@ class _OfflineBanner extends StatelessWidget {
             ),
           ),
           if (db != null)
-            FutureBuilder<String?>(
-              future: db!.getSetting('last_sync'),
-              builder: (context, snapshot) => Text(
-                snapshot.data == null
-                    ? ''
-                    : 'Sync ${snapshot.data!.substring(0, 16).replaceFirst('T', ' ')}',
-                style: Theme.of(context).textTheme.bodySmall,
+            BlocBuilder<BookCubit, BookState>(
+              builder: (context, _) => FutureBuilder<String?>(
+                future: db!.getSetting('last_sync'),
+                builder: (context, snapshot) => Text(
+                  snapshot.data == null
+                      ? ''
+                      : 'Sync ${snapshot.data!.substring(0, 16).replaceFirst('T', ' ')}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ),
             ),
         ],
@@ -216,6 +220,7 @@ class _BookList extends StatelessWidget {
       return RefreshIndicator(
         onRefresh: () => context.read<BookCubit>().load(),
         child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 90),
           children: [
             ...state.books.map(
